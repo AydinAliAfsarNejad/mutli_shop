@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Tailwind v4 scans these paths relative to this stylesheet. */
+@source "../../templates";
+@source "../../home_App/templates";
+@source "../js";

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" direction="rtl">
+  <rect width="1200" height="630" fill="#171717"/>
+  <circle cx="190" cy="90" r="320" fill="#4C0D0D" opacity="0.55"/>
+  <rect x="1034" y="70" width="96" height="96" rx="20" fill="#880517"/>
+  <path d="M1082 92 L1112 150 H1100 L1082 110 L1064 150 H1052 Z" fill="#fffafa"/>
+  <path d="M1067 133 H1097 L1091 121 H1073 Z" fill="#fbbf24"/>
+  <text x="1130" y="330" font-family="Vazirmatn, Tahoma, sans-serif" font-size="92" font-weight="800" fill="#fffafa" text-anchor="end">آوَرست</text>
+  <text x="1130" y="400" font-family="Vazirmatn, Tahoma, sans-serif" font-size="40" fill="#f5d889" text-anchor="end">استودیوی فناوری خلاق</text>
+  <text x="1130" y="480" font-family="Vazirmatn, Tahoma, sans-serif" font-size="30" fill="#aaaaaa" text-anchor="end">وب · طراحی · ویدیو · بازی · راهکارهای مبتنی بر هوش مصنوعی</text>
+  <rect x="890" y="525" width="240" height="58" rx="12" fill="#fbbf24"/>
+  <text x="1010" y="564" font-family="Vazirmatn, Tahoma, sans-serif" font-size="24" font-weight="700" fill="#3d0a0a" text-anchor="middle">avarest.studio</text>
+</svg>

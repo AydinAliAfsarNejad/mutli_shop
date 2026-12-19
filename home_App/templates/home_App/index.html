@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block base %}
+
+    <main class="max-w-[var(--container-width)] mx-auto px-4 w-full">
+        <section
+                class="my-6 rounded-[var(--radius-lg)] bg-[var(--color-primary)] text-white p-6 md:p-10 flex flex-col md:flex-row items-center gap-6"
+                aria-label="معرفی فروشگاه">
+            <div class="flex-1">
+                <h1 class="text-2xl md:text-3xl font-bold mb-2">به فروشگاه نمونه خوش آمدید</h1>
+                <p class="opacity-90 text-sm md:text-base">
+                    خرید آسان و سریع؛ ارسال رایگان برای خریدهای بالای ۵۰۰ هزار
+                    تومان.
+                </p>
+            </div>
+            <div class="w-full md:w-1/2">
+                <div class="swiper" id="featured-swiper" aria-label="محصولات شگفت‌انگیز">
+                    <div class="swiper-wrapper" id="featured-track"></div>
+                </div>
+            </div>
+        </section>
+
+        <nav id="category-list" class="flex gap-2 overflow-x-auto pb-2 mb-5" aria-label="دسته‌بندی محصولات"></nav>
+        <p id="result-note" class="text-sm text-muted mb-4" aria-live="polite"></p>
+        <h2 class="sr-only">فهرست محصولات</h2>
+        <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-12"></div>
+    </main>
+
+{% endblock %}

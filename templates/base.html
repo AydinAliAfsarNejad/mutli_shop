@@ -1,0 +1,17 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+    {% include "includes/head.html" %}
+<body class="min-h-screen flex flex-col">
+    {% include "includes/header.html" %}
+
+    {% block base %}
+    	
+    {% endblock %}
+
+    {% include "includes/footer.html" %}
+    
+    {% include "includes/footer_Links.html" %}
+</body>
+</html>
