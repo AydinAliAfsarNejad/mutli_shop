@@ -14,6 +14,7 @@ class MyUserManager(BaseUserManager):
         user = self.model(
             email=self.normalize_email(email),
             date_of_birth=date_of_birth,
+
         )
 
         user.set_password(password)
@@ -43,7 +44,7 @@ class MyUser(AbstractBaseUser):
     )
     date_of_birth = models.DateField()
     is_active = models.BooleanField(default=True)
-    is_admin = models.BooleanField(default=False)
+    is_admin = models.BooleanField(default=False, verbose_name='ادمین')
 
     objects = MyUserManager()
 
