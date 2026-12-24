@@ -3,31 +3,36 @@ from django.contrib.auth.models import BaseUserManager, AbstractBaseUser
 
 
 class MyUserManager(BaseUserManager):
-    def create_user(self, email, date_of_birth, password=None):
+    def create_user(self, phone, date_of_birth, password=None, email=None, full_name=""):
         """
         Creates and saves a User with the given email, date of
         birth and password.
         """
+        if not phone:
+            raise ValueError("کابر گرامی . وارد کردن شماره موبایل ضروری است .")
+
         if not email:
-            raise ValueError("کابر گرامی . وارد کردن ایمیل ضروری است .")
+            raise ValueError("ایمیل ضروری است.")
 
         user = self.model(
-            email=self.normalize_email(email),
+            phone=phone,
             date_of_birth=date_of_birth,
-
+            email=self.normalize_email(email),
+            full_name=full_name,
         )
 
         user.set_password(password)
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, email, date_of_birth, password=None):
+    def create_superuser(self, phone, date_of_birth, email, password=None):
         """
         Creates and saves a superuser with the given email, date of
         birth and password.
         """
         user = self.create_user(
-            email,
+            phone,
+            email=email,
             password=password,
             date_of_birth=date_of_birth,
         )
@@ -37,19 +42,22 @@ class MyUserManager(BaseUserManager):
 
 
 class MyUser(AbstractBaseUser):
+    full_name = models.CharField(max_length=150, blank=True, verbose_name="نام و نام خانوادگی")
     email = models.EmailField(
         verbose_name="email address",
         max_length=255,
         unique=True,
     )
-    date_of_birth = models.DateField()
+
+    phone = models.CharField(max_length=12, unique=True, verbose_name="شماره تلفن")
+    date_of_birth = models.DateField(verbose_name="تاریخ تولد")
     is_active = models.BooleanField(default=True)
     is_admin = models.BooleanField(default=False, verbose_name='ادمین')
 
     objects = MyUserManager()
 
-    USERNAME_FIELD = "email"
-    REQUIRED_FIELDS = ["date_of_birth"]
+    USERNAME_FIELD = "phone"
+    REQUIRED_FIELDS = ["date_of_birth", "email"]
 
     def __str__(self):
         return self.email

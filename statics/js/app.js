@@ -436,19 +436,14 @@ function initAuth() {
     const tabs = $$(".auth-tab");
     if (!tabs.length) return;
     tabs.forEach(t => t.addEventListener("click", () => {
-        tabs.forEach(x => x.classList.remove("bg-[var(--color-primary)]", "text-white"));
-        t.classList.add("bg-[var(--color-primary)]", "text-white");
-        $$(".auth-pane").forEach(p => p.classList.toggle("hidden", p.id !== t.dataset.pane));
-    }));
-    $$(".auth-form").forEach(f => f.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const phone = f.querySelector("input[type=tel]").value.trim();
-        if (!/^09\d{9}$/.test(phone)) {
-            toast("شماره موبایل معتبر نیست (مثال: 09123456789)", true);
-            return;
-        }
-        if (!f.reportValidity()) return;
-        toast("در نسخه‌ی نمایشی فقط فرانت‌اند فعال است؛ این فرم در نسخه‌ی جنگو به سرور متصل می‌شود.");
+        tabs.forEach(x => {
+            const isActive = x === t;
+            x.classList.toggle("is-active", isActive);
+            x.setAttribute("aria-selected", String(isActive));
+        });
+        $$(".auth-pane").forEach(p => {
+            p.hidden = p.id !== t.dataset.pane;
+        });
     }));
 }
 

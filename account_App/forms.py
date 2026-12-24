@@ -14,7 +14,7 @@ class UserCreationForm(forms.ModelForm):
 
     class Meta:
         model = MyUser
-        fields = ["email", "date_of_birth"]
+        fields = ["phone", "email", "date_of_birth"]
 
     def clean_password2(self):
         # Check that the two password entries match
@@ -43,5 +43,49 @@ class UserChangeForm(forms.ModelForm):
 
     class Meta:
         model = MyUser
-        fields = ["email", "password", "date_of_birth", "is_active", "is_admin"]
+        fields = [
+            "phone", "full_name", "email", "password", "date_of_birth",
+            "is_active", "is_admin",
+        ]
 
+class LoginForm(forms.Form):
+    phone = forms.CharField(widget=forms.TextInput(attrs={'class': 'input-field'}))
+    password = forms.CharField(widget=forms.PasswordInput(attrs={'class': 'input-field'}))
+
+
+class RegisterForm(forms.Form):
+    full_name = forms.CharField(
+        max_length=150,
+        label="نام و نام خانوادگی",
+        widget=forms.TextInput(attrs={'class': 'input-field'}),
+    )
+    password = forms.CharField(
+        min_length=8,
+        label="رمز عبور",
+        widget=forms.PasswordInput(attrs={'class': 'input-field'}),
+    )
+    email = forms.EmailField(
+        label="ایمیل",
+        widget=forms.EmailInput(attrs={'class': 'input-field'}),
+    )
+    phone = forms.CharField(
+        max_length=12,
+        label="شماره موبایل",
+        widget=forms.TextInput(attrs={'class': 'input-field', 'type': 'tel'}),
+    )
+    date_of_birth = forms.DateField(
+        label="تاریخ تولد",
+        widget=forms.DateInput(attrs={'class': 'input-field', 'type': 'date'}),
+    )
+
+    def clean_phone(self):
+        phone = self.cleaned_data['phone']
+        if MyUser.objects.filter(phone=phone).exists():
+            raise forms.ValidationError("این شماره موبایل قبلاً ثبت شده است.")
+        return phone
+
+    def clean_email(self):
+        email = self.cleaned_data['email']
+        if MyUser.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("این ایمیل قبلاً ثبت شده است.")
+        return email
