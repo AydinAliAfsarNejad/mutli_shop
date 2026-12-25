@@ -3,6 +3,7 @@ from django import forms
 from django.contrib.auth.forms import ReadOnlyPasswordHashField
 from django.core.exceptions import ValidationError
 
+
 class UserCreationForm(forms.ModelForm):
     """A form for creating new users. Includes all the required
     fields, plus a repeated password."""
@@ -48,9 +49,26 @@ class UserChangeForm(forms.ModelForm):
             "is_active", "is_admin",
         ]
 
+
+"""
+Public Validator error handling
+"""
+
+
+def start_with_0(value):
+    if value[0] != "0":
+        raise ValidationError("شماره باید با صفر شروع شود")
+
+
 class LoginForm(forms.Form):
-    phone = forms.CharField(widget=forms.TextInput(attrs={'class': 'input-field'}))
+    phone = forms.CharField(widget=forms.TextInput(attrs={'class': 'input-field'}), validators=[start_with_0])
     password = forms.CharField(widget=forms.PasswordInput(attrs={'class': 'input-field'}))
+
+    def clean_phone(self):
+        phone = self.cleaned_data['phone']
+        if len(phone) > 11:
+            raise ValidationError("شماره موبایل بیشتر از 11 رقم." , code="invalid" , params={'phone': f'{phone}'})
+        return phone
 
 
 class RegisterForm(forms.Form):
