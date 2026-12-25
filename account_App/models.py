@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import BaseUserManager, AbstractBaseUser
+from account_App.validators import phone_validator
 
 
 class MyUserManager(BaseUserManager):
@@ -49,7 +50,12 @@ class MyUser(AbstractBaseUser):
         unique=True,
     )
 
-    phone = models.CharField(max_length=12, unique=True, verbose_name="شماره تلفن")
+    phone = models.CharField(
+        max_length=11,
+        unique=True,
+        validators=[phone_validator],
+        verbose_name="شماره تلفن",
+    )
     date_of_birth = models.DateField(verbose_name="تاریخ تولد")
     is_active = models.BooleanField(default=True)
     is_admin = models.BooleanField(default=False, verbose_name='ادمین')

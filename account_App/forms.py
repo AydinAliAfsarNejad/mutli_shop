@@ -1,4 +1,5 @@
 from account_App.models import *
+from account_App.validators import phone_validator
 from django import forms
 from django.contrib.auth.forms import ReadOnlyPasswordHashField
 from django.core.exceptions import ValidationError
@@ -50,25 +51,13 @@ class UserChangeForm(forms.ModelForm):
         ]
 
 
-"""
-Public Validator error handling
-"""
-
-
-def start_with_0(value):
-    if value[0] != "0":
-        raise ValidationError("شماره باید با صفر شروع شود")
-
-
 class LoginForm(forms.Form):
-    phone = forms.CharField(widget=forms.TextInput(attrs={'class': 'input-field'}), validators=[start_with_0])
+    phone = forms.CharField(
+        max_length=11,
+        widget=forms.TextInput(attrs={'class': 'input-field'}),
+        validators=[phone_validator],
+    )
     password = forms.CharField(widget=forms.PasswordInput(attrs={'class': 'input-field'}))
-
-    def clean_phone(self):
-        phone = self.cleaned_data['phone']
-        if len(phone) > 11:
-            raise ValidationError("شماره موبایل بیشتر از 11 رقم." , code="invalid" , params={'phone': f'{phone}'})
-        return phone
 
 
 class RegisterForm(forms.Form):
@@ -87,9 +76,10 @@ class RegisterForm(forms.Form):
         widget=forms.EmailInput(attrs={'class': 'input-field'}),
     )
     phone = forms.CharField(
-        max_length=12,
+        max_length=11,
         label="شماره موبایل",
         widget=forms.TextInput(attrs={'class': 'input-field', 'type': 'tel'}),
+        validators=[phone_validator],
     )
     date_of_birth = forms.DateField(
         label="تاریخ تولد",
